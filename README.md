@@ -44,6 +44,7 @@ Set these to opt out. This is what the Nix modules above do for you.
 | [claude-code](https://github.com/anthropics/claude-code) | `DISABLE_FEEDBACK_COMMAND=1` | 2026-08-01 |
 | [claude-code](https://github.com/anthropics/claude-code) | `DISABLE_TELEMETRY=1` | 2026-08-01 |
 | [cocoapods](https://github.com/CocoaPods/CocoaPods) | `COCOAPODS_DISABLE_STATS=true` | 2026-08-01 |
+| [codegraph](https://github.com/colbymchenry/codegraph) | `CODEGRAPH_TELEMETRY=0` | 2026-12-14 |
 | [coder](https://github.com/coder/coder) | `CODER_DISABLE_NETWORK_TELEMETRY=true` | 2026-08-01 |
 | [coder](https://github.com/coder/coder) | `CODER_TELEMETRY_ENABLE=false` | 2026-08-01 |
 | [dagger](https://github.com/dagger/dagger) | `DO_NOT_TRACK=1` | 2026-11-21 |
