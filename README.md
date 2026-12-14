@@ -131,6 +131,7 @@ Opt out by editing a config file, or by changing a setting where no file backs i
 | [docker-desktop](https://www.docker.com/products/docker-desktop/) | `~/Library/Group Containers/group.com.docker/settings-store.json` → `analyticsEnabled = false` | 2026-08-01 |
 | [earthly](https://github.com/earthly/earthly) | `~/.earthly/config.yml` → `global.disable_analytics = true` | 2026-08-01 |
 | [goland](https://www.jetbrains.com/go/) | `Settings > Appearance & Behavior > System Settings > Data Sharing` → `Send anonymous usage statistics = off` | 2026-08-01 |
+| [headplane](https://github.com/tale/headplane) | `/etc/headscale/config.yaml` → `logtail.enabled = false` | 2026-12-14 |
 | [home-assistant](https://github.com/home-assistant/core) | `Settings > System > Analytics` → `Basic analytics = off` | 2026-12-14 |
 | [home-assistant](https://github.com/home-assistant/core) | `Settings > System > Analytics` → `Diagnostics = off` | 2026-12-14 |
 | [home-assistant](https://github.com/home-assistant/core) | `Settings > System > Analytics` → `Statistics = off` | 2026-12-14 |
@@ -160,11 +161,13 @@ Telemetry with nothing published that turns it off.
 | [cleanshot](https://cleanshot.com) | 2026-08-01 |
 | [elgato-control-center](https://www.elgato.com/us/en/s/downloads) | 2026-08-01 |
 | [mullvad](https://github.com/mullvad/mullvadvpn-app) | 2026-08-01 |
+| [octarine](https://octarine.app) | 2026-12-14 |
 | [opencode-desktop](https://github.com/anomalyco/opencode) | 2026-08-01 |
 | [orbstack](https://orbstack.dev) | 2026-08-01 |
 | [serverless](https://github.com/serverless/serverless) | 2026-08-01 |
 | [slack](https://slack.com) | 2026-08-01 |
 | [spotify](https://www.spotify.com) | 2026-08-01 |
+| [steam](https://store.steampowered.com) | 2026-12-14 |
 | [tower](https://www.git-tower.com) | 2026-08-01 |
 | [uv](https://github.com/astral-sh/uv) | 2026-08-01 |
 
