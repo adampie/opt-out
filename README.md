@@ -110,7 +110,6 @@ Run the command once and the telemetry stays off. Some of these tools have an en
 | [gatsby](https://github.com/gatsbyjs/gatsby) | `gatsby telemetry --disable` | 2026-08-01 |
 | [github-cli](https://github.com/cli/cli) | `gh config set telemetry disabled` | 2026-08-01 |
 | [go](https://github.com/golang/go) | `go telemetry off` | 2026-08-01 |
-| [gopls](https://github.com/golang/tools/tree/master/gopls) | `go telemetry off` | 2026-12-14 |
 | [govulncheck](https://github.com/golang/vuln) | `go telemetry off` | 2026-08-01 |
 | [opa](https://github.com/open-policy-agent/opa) | `opa run --skip-version-check` | 2026-08-01 |
 | [react-native-windows](https://github.com/microsoft/react-native-windows) | `npx react-native run-windows --no-telemetry` | 2026-08-01 |
