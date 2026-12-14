@@ -56,8 +56,10 @@ Set these to opt out. This is what the Nix modules above do for you.
 | [dvc](https://github.com/iterative/dvc) | `DVC_NO_ANALYTICS=true` | 2026-08-01 |
 | [expo](https://github.com/expo/expo) | `EXPO_NO_TELEMETRY=1` | 2026-08-01 |
 | [fastlane](https://github.com/fastlane/fastlane) | `FASTLANE_OPT_OUT_USAGE=YES` | 2026-08-01 |
+| [firefox](https://github.com/mozilla-firefox/firefox) | `MOZ_CRASHREPORTER_DISABLE=1` | 2026-12-14 |
 | [flox](https://github.com/flox/flox) | `FLOX_DISABLE_METRICS=true` | 2026-08-01 |
 | [gatsby](https://github.com/gatsbyjs/gatsby) | `GATSBY_TELEMETRY_DISABLED=1` | 2026-08-01 |
+| [gcx](https://github.com/grafana/gcx) | `GCX_TELEMETRY=disabled` | 2026-12-14 |
 | [gemini](https://github.com/google-gemini/gemini-cli) | `GEMINI_TELEMETRY_ENABLED=false` | 2026-08-01 |
 | [github-cli](https://github.com/cli/cli) | `GH_TELEMETRY=false` | 2026-08-01 |
 | [gitpod](https://github.com/gitpod-io/gitpod) | `DO_NOT_TRACK=1` | 2026-08-01 |
