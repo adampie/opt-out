@@ -110,6 +110,7 @@ Run the command once and the telemetry stays off. Some of these tools have an en
 | [gatsby](https://github.com/gatsbyjs/gatsby) | `gatsby telemetry --disable` | 2026-08-01 |
 | [github-cli](https://github.com/cli/cli) | `gh config set telemetry disabled` | 2026-08-01 |
 | [go](https://github.com/golang/go) | `go telemetry off` | 2026-08-01 |
+| [gopls](https://github.com/golang/tools/tree/master/gopls) | `go telemetry off` | 2026-12-14 |
 | [govulncheck](https://github.com/golang/vuln) | `go telemetry off` | 2026-08-01 |
 | [opa](https://github.com/open-policy-agent/opa) | `opa run --skip-version-check` | 2026-08-01 |
 | [react-native-windows](https://github.com/microsoft/react-native-windows) | `npx react-native run-windows --no-telemetry` | 2026-08-01 |
@@ -122,6 +123,7 @@ Opt out by editing a config file, or by changing a setting where no file backs i
 | Tool | Config | Last checked |
 |---|---|---|
 | [1password](https://1password.com) | `Manage Account > Usage Data` → `Share information about your usage across the 1Password apps = off` | 2026-08-01 |
+| [atuin](https://github.com/atuinsh/atuin) | `~/.atuin/config.toml` → `mcp.feedback = false` | 2026-12-14 |
 | [codex](https://github.com/openai/codex) | `~/.codex/config.toml` → `analytics.enabled = false` | 2026-08-01 |
 | [codex-app](https://github.com/openai/codex) | `~/.codex/config.toml` → `analytics.enabled = false` | 2026-08-01 |
 | [datagrip](https://www.jetbrains.com/datagrip/) | `Settings > Appearance & Behavior > System Settings > Data Sharing` → `Send anonymous usage statistics = off` | 2026-08-01 |
@@ -130,12 +132,20 @@ Opt out by editing a config file, or by changing a setting where no file backs i
 | [docker-desktop](https://www.docker.com/products/docker-desktop/) | `~/Library/Group Containers/group.com.docker/settings-store.json` → `analyticsEnabled = false` | 2026-08-01 |
 | [earthly](https://github.com/earthly/earthly) | `~/.earthly/config.yml` → `global.disable_analytics = true` | 2026-08-01 |
 | [goland](https://www.jetbrains.com/go/) | `Settings > Appearance & Behavior > System Settings > Data Sharing` → `Send anonymous usage statistics = off` | 2026-08-01 |
+| [home-assistant](https://github.com/home-assistant/core) | `Settings > System > Analytics` → `Basic analytics = off` | 2026-12-14 |
+| [home-assistant](https://github.com/home-assistant/core) | `Settings > System > Analytics` → `Diagnostics = off` | 2026-12-14 |
+| [home-assistant](https://github.com/home-assistant/core) | `Settings > System > Analytics` → `Statistics = off` | 2026-12-14 |
+| [home-assistant](https://github.com/home-assistant/core) | `Settings > System > Analytics` → `Usage analytics = off` | 2026-12-14 |
+| [infuse](https://firecore.com/infuse) | `Settings > General` → `Share Crash Data = off` | 2026-12-14 |
 | [intellij-idea](https://www.jetbrains.com/idea/) | `Settings > Appearance & Behavior > System Settings > Data Sharing` → `Send anonymous usage statistics = off` | 2026-08-01 |
+| [noctalia](https://github.com/noctalia-dev/noctalia) | `~/.config/noctalia/config.toml` → `shell.telemetry_enabled = false` | 2026-12-14 |
 | [proxyman](https://proxyman.com) | `App Settings > Privacy` → `Share analytics with Proxyman = off` | 2026-08-01 |
 | [proxyman](https://proxyman.com) | `App Settings > Privacy` → `Share crashed reports with Proxyman = off` | 2026-08-01 |
 | [pycharm](https://www.jetbrains.com/pycharm/) | `Settings > Appearance & Behavior > System Settings > Data Sharing` → `Send anonymous usage statistics = off` | 2026-08-01 |
 | [rustrover](https://www.jetbrains.com/rust/) | `Settings > Appearance & Behavior > System Settings > Data Sharing` → `Send anonymous usage statistics = off` | 2026-08-01 |
 | [signoz](https://github.com/SigNoz/signoz) | `statsreporter` → `enabled = false` | 2026-08-01 |
+| [sponsorblock](https://github.com/ajayyy/SponsorBlock) | `Extension options` → `Enable skip count tracking = off` | 2026-12-14 |
+| [sponsorblock](https://github.com/ajayyy/SponsorBlock) | `Extension options` → `Enable skip count tracking in private/incognito tabs = off` | 2026-12-14 |
 | [webstorm](https://www.jetbrains.com/webstorm/) | `Settings > Appearance & Behavior > System Settings > Data Sharing` → `Send anonymous usage statistics = off` | 2026-08-01 |
 | [zed](https://github.com/zed-industries/zed) | `~/.config/zed/settings.json` → `telemetry.diagnostics = false` | 2026-08-01 |
 | [zed](https://github.com/zed-industries/zed) | `~/.config/zed/settings.json` → `telemetry.metrics = false` | 2026-08-01 |
