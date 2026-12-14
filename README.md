@@ -136,7 +136,6 @@ Opt out by editing a config file, or by changing a setting where no file backs i
 | [home-assistant](https://github.com/home-assistant/core) | `Settings > System > Analytics` → `Diagnostics = off` | 2026-12-14 |
 | [home-assistant](https://github.com/home-assistant/core) | `Settings > System > Analytics` → `Statistics = off` | 2026-12-14 |
 | [home-assistant](https://github.com/home-assistant/core) | `Settings > System > Analytics` → `Usage analytics = off` | 2026-12-14 |
-| [infuse](https://firecore.com/infuse) | `Settings > General` → `Share Crash Data = off` | 2026-12-14 |
 | [intellij-idea](https://www.jetbrains.com/idea/) | `Settings > Appearance & Behavior > System Settings > Data Sharing` → `Send anonymous usage statistics = off` | 2026-08-01 |
 | [noctalia](https://github.com/noctalia-dev/noctalia) | `~/.config/noctalia/config.toml` → `shell.telemetry_enabled = false` | 2026-12-14 |
 | [proxyman](https://proxyman.com) | `App Settings > Privacy` → `Share analytics with Proxyman = off` | 2026-08-01 |
@@ -144,8 +143,6 @@ Opt out by editing a config file, or by changing a setting where no file backs i
 | [pycharm](https://www.jetbrains.com/pycharm/) | `Settings > Appearance & Behavior > System Settings > Data Sharing` → `Send anonymous usage statistics = off` | 2026-08-01 |
 | [rustrover](https://www.jetbrains.com/rust/) | `Settings > Appearance & Behavior > System Settings > Data Sharing` → `Send anonymous usage statistics = off` | 2026-08-01 |
 | [signoz](https://github.com/SigNoz/signoz) | `statsreporter` → `enabled = false` | 2026-08-01 |
-| [sponsorblock](https://github.com/ajayyy/SponsorBlock) | `Extension options` → `Enable skip count tracking = off` | 2026-12-14 |
-| [sponsorblock](https://github.com/ajayyy/SponsorBlock) | `Extension options` → `Enable skip count tracking in private/incognito tabs = off` | 2026-12-14 |
 | [webstorm](https://www.jetbrains.com/webstorm/) | `Settings > Appearance & Behavior > System Settings > Data Sharing` → `Send anonymous usage statistics = off` | 2026-08-01 |
 | [zed](https://github.com/zed-industries/zed) | `~/.config/zed/settings.json` → `telemetry.diagnostics = false` | 2026-08-01 |
 | [zed](https://github.com/zed-industries/zed) | `~/.config/zed/settings.json` → `telemetry.metrics = false` | 2026-08-01 |
