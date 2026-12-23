@@ -1,0 +1,14 @@
+/flake.nix @adampie
+/tools/ @adampie
+/tools/_*
+
+/.claude/ @adampie
+/.github/ @adampie
+/scripts/ @adampie
+/devenv.nix @adampie
+/devenv.yaml @adampie
+/.markdownlint.yaml @adampie
+/.yamllint.yaml @adampie
+/renovate.json5 @adampie
+/CLAUDE.md @adampie
+/REVIEW.md @adampie

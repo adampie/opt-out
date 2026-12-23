@@ -30,7 +30,7 @@ jobs:
 
       - run: nix profile install github:cachix/devenv/v2.4.0
 
-      - run: devenv test
+      - run: scripts/check.sh
         env:
           # Lets zizmor run its online audits rather than falling back to offline.
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
