@@ -5,7 +5,7 @@ A merge to `main` is the release. Consumers import this flake straight from ther
 ## Checks
 
 - Run `scripts/check.sh` before committing, because CI runs the same script. `nix flake check` alone never looks at the `_` files in `tools/`.
-- Follow `.claude/skills/verify/SKILL.md` after changing `flake.nix` or `tools/`. The script does not load the modules the way a consumer does, so it passes a mistyped option.
+- Follow `.claude/skills/verify/SKILL.md` after changing `flake.nix` or `tools/`. The script loads the modules, but only the skill opens a shell and shows what a merge would change for consumers.
 - `git add` new files before running anything. Nix and the hooks skip untracked files, and the script fails on them.
 
 ## What gets a file
@@ -22,6 +22,6 @@ The add-tool skill has the steps for a new tool.
 - Adam merges. Never merge a pull request or push to `main`, because consumers may pull it before it can be reverted.
 - Never discard uncommitted work, because nothing can bring it back.
 - Keep secrets and personal details out of files, commits and pull requests. The repository is public.
-- `scripts/check.sh`, `devenv.nix`, `.github/` and `.claude/` decide what passes, so change them only when that is the task. If a check is wrong or blocks the work, stop and say so.
-- Add lint tools to `devenv.nix`, never to `flake.nix`, whose inputs end up in every consumer's lock file.
+- `scripts/check.sh`, `tests/`, `devenv.nix`, `.github/` and `.claude/` decide what passes, so change them only when that is the task. If a check is wrong or blocks the work, stop and say so.
+- Add lint tools to `devenv.nix` and test inputs to `tests/flake.nix`, never to `flake.nix`. Its inputs end up in every consumer's lock file.
 - CI pins its own devenv release in `.github/workflows/ci.yml`. Bump it when the local one moves.

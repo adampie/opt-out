@@ -5,6 +5,7 @@
 /.claude/ @adampie
 /.github/ @adampie
 /scripts/ @adampie
+/tests/flake.nix @adampie
 /devenv.nix @adampie
 /devenv.yaml @adampie
 /.markdownlint.yaml @adampie

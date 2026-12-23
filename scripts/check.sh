@@ -32,6 +32,9 @@ report "git hooks" $? "$output"
 output=$(nix flake check 2>&1)
 report "nix flake check" $? "$output"
 
+output=$(nix eval ./tests#modulesLoad --override-input opt-out . 2>&1)
+report "modules load in Home Manager, NixOS and nix-darwin" $? "$output"
+
 [ ${#failed[@]} -eq 0 ] && exit 0
 printf '\nfailed: %s' "${failed[@]}"
 echo
