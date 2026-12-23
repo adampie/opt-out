@@ -23,6 +23,7 @@
               isString = v: builtins.isString v;
               isBool = v: builtins.isBool v;
               isAttrs = v: builtins.isAttrs v;
+              matches = regex: v: builtins.match regex v != null;
             in
             assert lib.assertMsg (
               has "name" && isString t.name
@@ -55,6 +56,10 @@
               has "variables" -> builtins.all isString (builtins.attrValues t.variables)
             ) "${fileName}: all values in 'variables' must be strings";
             assert lib.assertMsg (
+              builtins.all (matches "[A-Za-z_][A-Za-z0-9_]*") (builtins.attrNames t.variables)
+              && builtins.all (matches "[A-Za-z0-9 _.,:/=+-]*") (builtins.attrValues t.variables)
+            ) "${fileName}: 'variables' reach login shells unescaped, so they must hold no shell syntax";
+            assert lib.assertMsg (
               has "commands" && isAttrs t.commands
             ) "${fileName}: missing or invalid 'commands' (attrset)";
             assert lib.assertMsg (
@@ -73,7 +78,18 @@
 
           allToolDefs = lib.zipListsWith validateTool allToolFiles (map import allToolFiles);
 
-          validateAll = builtins.deepSeq (map (t: t.name) allToolDefs) true;
+          moreThanOne = lib.filterAttrs (_: found: builtins.length found > 1);
+          sharedNames = moreThanOne (lib.groupBy (t: t.name) allToolDefs);
+          conflicts = moreThanOne (lib.zipAttrsWith (_: lib.unique) (map (t: t.variables) allToolDefs));
+
+          validateAll =
+            assert lib.assertMsg (
+              sharedNames == { }
+            ) "more than one file uses the name: ${toString (builtins.attrNames sharedNames)}";
+            assert lib.assertMsg (
+              conflicts == { }
+            ) "tools set different values for: ${toString (builtins.attrNames conflicts)}";
+            true;
 
           tools = builtins.listToAttrs (
             map (t: {
