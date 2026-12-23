@@ -1,5 +1,29 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Bash(git * --hard*)",
+      "Bash(git checkout -- *)",
+      "Bash(git checkout * -- *)",
+      "Bash(git checkout .*)",
+      "Bash(git restore *)",
+      "Bash(git clean *)",
+      "Bash(git stash drop *)",
+      "Bash(git stash clear *)",
+      "Bash(gh pr merge *)",
+      "Bash(gh stack merge *)",
+      "Bash(gh api */merge*)",
+      "Bash(gh api *mergePullRequest*)",
+      "Bash(gh api *AutoMerge*)",
+      "mcp__*__MergePullRequest",
+      "mcp__*__EnablePullRequestAutoMerge",
+      "mcp__*__merge_pull_request",
+      "Edit(/.claude/hooks/on-stop.sh)",
+      "Edit(/.claude/settings.json)",
+      "Edit(/.claude/settings.local.json)",
+      "Edit(/scripts/check.sh)"
+    ]
+  },
   "hooks": {
     "Stop": [
       {
