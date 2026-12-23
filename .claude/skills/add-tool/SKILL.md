@@ -1,50 +1,37 @@
 ---
 name: add-tool
-description: Investigate a tool and add it to the opt-out flake. Accepts a GitHub issue number or a bare tool name.
-disable-model-invocation: true
+description: Researches how a tool's telemetry is turned off and records it in tools/. Use when asked to add, investigate or re-check a tool, or to handle a "New opt-out" issue. Takes a GitHub issue number or a tool name.
 ---
 
 # Add tool
 
-Investigate the tool named in $ARGUMENTS and determine whether it qualifies for the opt-out flake.
+`CLAUDE.md` says which tools qualify and which file each one gets.
 
-1. **Identify the tool.** If $ARGUMENTS is an issue number, run `gh issue view <number>` for the tool name and any linked documentation. If it is a bare tool name, use it directly and skip the issue-linking in step 6.
+1. **Identify the tool** in $ARGUMENTS. For an issue number, read the issue for the tool's name and links. In a cloud session `gh issue view` fails, so use `gh api repos/adampie/opt-out/issues/<number>`.
 
-2. **Research it** against its official documentation and source repository, looking for an environment variable that disables telemetry, analytics, or crash reporting. Eligibility rules are in `CLAUDE.md`; only an environment variable qualifies.
+2. **Look for an existing file** in `tools/`, with and without the `_` prefix.
 
-   The search ends with a URL that names the variable, or with the documentation showing there is none. That URL is what step 4 records as `documentation`, so a conclusion drawn without one is not finished research.
+3. **Research it** in its official documentation and source repository. Finish with a URL that names the variable, or one that shows there is none. That URL becomes `documentation`, so research without one is not finished.
 
-3. **Check for duplicates** in `tools/`, including `_`-prefixed files.
+4. **Create the file** from the matching template in `tools/README.md`. `flake.nix` asserts every key, so keep `commands` and `config` even when empty.
 
-4. **Create the tool file** from the matching template in `tools/README.md`. Use `tools/<toolname>.nix` when a qualifying environment variable exists, `tools/_<toolname>.nix` when it does not. Every key in the template is asserted by `flake.nix`, so include `commands` and `config` even when empty.
+   - `description` covers this tool only, with no other tools or ecosystems.
+   - `homepage` is the tool's own repository.
+   - `documentation` is the page that proves the opt-out. Link source code only where no public page exists.
+   - `lastChecked` is today, as `YYYY-MM-DD`.
+   - `hasTelemetry` is `false` only once the absence is confirmed. A tool with a command or config opt-out has telemetry.
 
-   Do not add comments restating what the metadata already says. Do add a brief comment when a tool has a data flow that deliberately falls outside the criteria, such as an update check that carries system statistics, so the next person does not re-investigate it and reach a different conclusion.
+   Do not add comments that repeat the metadata.
 
-   Filling in the metadata:
-   - `description` covers only this tool. No other tools, frameworks, or ecosystems.
-   - `homepage` points at the tool's own repository.
-   - `documentation` points at the page proving the opt-out. Prefer official docs; link source only where no public documentation exists.
-   - `lastChecked` is today, `YYYY-MM-DD`.
-   - `hasTelemetry` stays `true` for anything with telemetry, including tools excluded for only having a CLI or config opt-out. Set `false` only after confirming there is none.
-
-5. **Stage, regenerate, validate.** Flakes and the git hooks ignore untracked files, so the new file has to be staged before either runs, and staged again afterwards to pick up the formatter's rewrite. The hooks regenerate the README whether the tool was added or excluded: the tables cover commands, config and tools with no opt-out at all.
+5. **Check it.** The first run rewrites the README tables, and fails because it changed a file. The second must pass.
 
    ```bash
-   git add tools/<filename>.nix
-   devenv shell -- pre-commit run -a
-   git add tools/<filename>.nix README.md
-   devenv test
+   git add tools/<file>.nix
+   scripts/check.sh
+   git add tools/<file>.nix README.md
+   scripts/check.sh
    ```
 
-   `devenv test` is what CI runs, and it is the only gate that includes `validate-tools`: `nix flake check` alone never evaluates the `_`-prefixed files. It must exit clean before step 6, and `git status` must show nothing unstaged.
+   If the file has no `_` prefix, follow the verify skill too.
 
-6. **Ship it.** Never commit to `main` directly; move the staged work onto its own branch first.
-
-   ```bash
-   git switch -c add-tool/<toolname>
-   git commit -m "Add <toolname> telemetry opt-out"
-   git push -u origin add-tool/<toolname>
-   gh pr create --assignee adampie --title "..." --body "..."
-   ```
-
-   If the work came from an issue, close it from the PR body with `Closes #<number>`.
+6. **Open a pull request** from a branch named `add-tool/<toolname>`, assigned to `adampie`. Commit as `Add <toolname> telemetry opt-out`. If the work came from an issue, put `Closes #<number>` in the body. In a cloud session `gh pr create` fails, so use the built-in GitHub tools.
