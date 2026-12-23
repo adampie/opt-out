@@ -60,6 +60,9 @@
               && builtins.all (matches "[A-Za-z0-9 _.,:/=+-]*") (builtins.attrValues t.variables)
             ) "${fileName}: 'variables' reach login shells unescaped, so they must hold no shell syntax";
             assert lib.assertMsg (
+              lib.hasPrefix "_" fileName == (t.variables == { })
+            ) "${fileName}: a file takes the _ prefix when 'variables' is empty, and only then";
+            assert lib.assertMsg (
               has "commands" && isAttrs t.commands
             ) "${fileName}: missing or invalid 'commands' (attrset)";
             assert lib.assertMsg (
